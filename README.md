@@ -1,10 +1,13 @@
 # Yamaha01v96i_ReaperHUI
 Yamaha 01V96i / 01V96 — Native 16-Channel Control Surface for REAPER
 
+<img width="3456" height="4608" alt="IMG_20261228_113904_228" src="https://github.com/user-attachments/assets/68f8d450-828c-4b6f-abbe-d5964f735b4c" />
 
-DISCLAIMER 
+DISCLAIMER
+
 Designed by a human, code written by AI. There may be errors and inaccuracies.
 Use at your own risk. Tested on Yamaha 01v96i;
+
 compatibility with older versions is not guaranteed.
 Help with improvement or optimization is welcome!
 
@@ -64,11 +67,14 @@ portable preset file (*.y01v).
 	• Displays the selected track's name (centered) or "MULTIPLE TRACKS (N)"
 on the console's INSERT display frame (completely clearing the default
 "01V96i has gone Off-Line..." banner).
+<img width="4608" height="3456" alt="IMG_20261228_114200_054" src="https://github.com/user-attachments/assets/dae47f47-fd7e-4d93-a21c-1823edb77422" />
 	• Real-time pan visualization on the 16 virtual V-Pots (CHANNEL tab).
 	• Displays selected track volume, pan, Master volume, and project playback
 progress on the 4 virtual V-Pots (INSERT tab).
 	• Live project timecode readout (COUNTER / TIME CODE) and 16-channel peak
 level metering (METER tab).
+
+<img width="1914" height="1080" alt="Безымянный" src="https://github.com/user-attachments/assets/d3767c4b-cb5a-4ca6-ab85-f9ea35684c01" />
 
 INSTALLATION & SETUP
 
