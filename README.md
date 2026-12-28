@@ -23,6 +23,8 @@ virtually 0% CPU (< 0.1%), making it rock-solid even on older studio PCs.
 
 KEY FEATURES
 
+<img width="1914" height="1080" alt="Безымянный" src="https://github.com/user-attachments/assets/d3767c4b-cb5a-4ca6-ab85-f9ea35684c01" />
+
 1. Real-Time 16-Channel HUI Control:
 	• Simultaneous dual-bank HUI communication (Ports 1-2, 3-4, 5-6, or 7-8).
 	• Full 14-bit motorized fader resolution (0 .. 16352) calibrated to match
@@ -67,14 +69,12 @@ portable preset file (*.y01v).
 	• Displays the selected track's name (centered) or "MULTIPLE TRACKS (N)"
 on the console's INSERT display frame (completely clearing the default
 "01V96i has gone Off-Line..." banner).
-<img width="4608" height="3456" alt="IMG_20261228_114200_054" src="https://github.com/user-attachments/assets/dae47f47-fd7e-4d93-a21c-1823edb77422" />
 	• Real-time pan visualization on the 16 virtual V-Pots (CHANNEL tab).
 	• Displays selected track volume, pan, Master volume, and project playback
 progress on the 4 virtual V-Pots (INSERT tab).
 	• Live project timecode readout (COUNTER / TIME CODE) and 16-channel peak
 level metering (METER tab).
-
-<img width="1914" height="1080" alt="Безымянный" src="https://github.com/user-attachments/assets/d3767c4b-cb5a-4ca6-ab85-f9ea35684c01" />
+<img width="4608" height="3456" alt="IMG_20261228_114200_054" src="https://github.com/user-attachments/assets/dae47f47-fd7e-4d93-a21c-1823edb77422" />
 
 INSTALLATION & SETUP
 
@@ -99,6 +99,7 @@ Volume fader range -> Max: 10.0 dB (matches the console's scale).
 	• Go to DIO/SETUP -> MIDI/HOST and set the DAW protocol to "ProTools"
 (HUI) on USB Ports 1-2.
 	• Press the "REMOTE" layer button on the mixer's top panel.
+
 
 USER DEFINED KEYS MAPPING (DIO/SETUP -> USER DEFINE -> DAW)
 
