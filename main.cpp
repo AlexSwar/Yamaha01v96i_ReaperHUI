@@ -969,6 +969,7 @@ outQueue_.Push(msg);
 if (wakeEvent_) SetEvent(wakeEvent_);
 }
     void SenderLoop() {
+        DWORD lastBgPing = GetTickCount();
         while (running_) {
             if (wakeEvent_) WaitForSingleObject(wakeEvent_, 40);
             DWORD msg;
@@ -977,12 +978,18 @@ if (wakeEvent_) SetEvent(wakeEvent_);
                     if (midiOutShortMsg(hOut_, msg) != MMSYSERR_NOERROR) {
                         portError_ = true;
                     }
-             
+                }
+            }
+            DWORD now = GetTickCount();
+            if (connected_ && hOut_ && !portError_ && (now - lastBgPing >= 800)) {
+                lastBgPing = now;
+                DWORD pingMsg = 0x00000090; // 0x90, 0x00, 0x00 (HUI Active Sensing)
+                if (midiOutShortMsg(hOut_, pingMsg) != MMSYSERR_NOERROR) {
+                    portError_ = true;
                 }
             }
         }
     }
-
 static void CALLBACK MidiInCallback(HMIDIIN hMidiIn, UINT wMsg, DWORD_PTR dwInstance, DWORD_PTR dwParam1, DWORD_PTR dwParam2) {
 if (wMsg != MIM_DATA) return;
 YamahaHuiBank* self = reinterpret_cast<YamahaHuiBank*>(dwInstance);
@@ -1131,6 +1138,15 @@ const char* GetDescString() override { return "Yamaha 01V96i / 01V96 (16-Ch Nati
 const char* GetConfigString() override { return "1"; }
 void Run() override {
 DWORD now = GetTickCount();
+        static DWORD s_prevRunTick = 0;
+        if (s_prevRunTick != 0 && (now - s_prevRunTick > 1500)) {
+            ApplyPortPairFromSettings();
+            std::fill(needConfirmEcho_.begin(), needConfirmEcho_.end(), 0);
+            ignoreFaderUntilTick_ = now + 450;
+            needFullSync_ = true;
+            needColorRefresh_ = true;
+        }
+        s_prevRunTick = now;
 if (InterlockedExchange(&g_PortsDirty, 0) != 0) {
 ApplyPortPairFromSettings();
 ignoreFaderUntilTick_ = now + 350;
